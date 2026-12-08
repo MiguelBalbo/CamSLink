@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["ImageLumaModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.imageluma.ImageLumaModule"]
+  }
+}

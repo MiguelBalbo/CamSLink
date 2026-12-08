@@ -1,0 +1,33 @@
+{
+  "brand": "Cam S-Link",
+  "tagline": "Sua câmera Wi‑Fi, de volta ao celular",
+  "brief": "App iOS/Android que reconecta câmeras Samsung Smart Camera com Wi‑Fi ao celular: visor remoto, galeria e recebimento de fotos. Substitui o app oficial, com interface nativa.",
+  "adjectives": ["direto", "técnico", "nativo", "nostálgico"],
+  "criteria": "Ler como câmera em 16 px, ter forma própria (fugir de câmera + Wi‑Fi genérico), funcionar em uma cor e herdar o laranja dos apps originais.",
+  "industry": "consumer-app",
+  "nav": ["Visor", "Galeria", "Receber"],
+  "brand_color": "#FF5F1F",
+  "greyscale": false,
+  "final": true,
+  "round": 3,
+  "designer": "Claude",
+  "concepts": [
+    {
+      "name": "Lente C",
+      "symbol": "cam-s-link-symbol-color.svg",
+      "lockup": "cam-s-link-horizontal-color.svg",
+      "stacked": "cam-s-link-stacked-color.svg",
+      "symbol_on_tile": "cam-s-link-symbol-white.svg",
+      "symbol_on_dark": "cam-s-link-symbol-color.svg",
+      "lockup_on_dark": "cam-s-link-horizontal-color-on-dark.svg",
+      "idea": "A lente se abre num C, de Cam, e transmite pela abertura.",
+      "rationale": [
+        "Lê como câmera em qualquer tamanho; o C e a onda dão a forma própria",
+        "O C do símbolo é o mesmo C do letreiro (abertura de ±48°)",
+        "Laranja Sinal herda a cor dos apps originais sem copiar o desenho"
+      ]
+    }
+  ],
+  "recommendation": "Lente C: câmera reconhecível, com um detalhe que só ela tem.",
+  "next_steps": ["Aplicar os ícones no app (app.json)", "Busca de marca registrada antes de publicar nas lojas"]
+}

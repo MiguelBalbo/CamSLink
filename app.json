@@ -1,36 +1,73 @@
 {
   "expo": {
-    "name": "wb30f-app",
-    "slug": "wb30f-app",
+    "name": "Cam S-Link",
+    "slug": "cam-s-link",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "wb30fapp",
+    "icon": "./assets/logo/kit/app/app-icon-ios.png",
+    "scheme": "camslink",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/cam-s-link.icon",
+      "bundleIdentifier": "dev.smartcam.link",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "O Cam S-Link conversa com a câmera Samsung Smart Camera na rede Wi‑Fi dela (descoberta SSDP, controle remoto e transferência de fotos).",
+        "NSPhotoLibraryAddUsageDescription": "Salvar na galeria as fotos e vídeos baixados da câmera.",
+        "NSPhotoLibraryUsageDescription": "Salvar as fotos da câmera no álbum Smart Camera.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true,
+          "NSAllowsLocalNetworking": true
+        }
+      },
+      "appleTeamId": "HW52BHC26A"
     },
     "android": {
+      "package": "dev.smartcam.link",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#FF5F1F",
+        "foregroundImage": "./assets/logo/kit/app/android-icon-foreground.png",
+        "backgroundImage": "./assets/logo/kit/app/android-icon-background.png",
+        "monochromeImage": "./assets/logo/kit/app/android-icon-monochrome.png"
       },
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.CHANGE_NETWORK_STATE",
+        "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+      ],
       "predictiveBackGestureEnabled": false
-    },
-    "web": {
-      "output": "server",
-      "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/logo/kit/app/splash-icon.png",
+          "imageWidth": 120,
+          "dark": {
+            "backgroundColor": "#16181D",
+            "image": "./assets/logo/kit/app/splash-icon.png"
+          }
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Salvar as fotos da câmera no álbum Smart Camera.",
+          "savePhotosPermission": "Salvar na galeria as fotos e vídeos baixados da câmera.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      "react-native-vlc-media-player",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
         }
       ]
     ],
