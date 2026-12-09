@@ -30,9 +30,12 @@ export function ViewfinderProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<RvfSession | null>(null);
   const [info, setInfo] = useState<RvfInfo>();
   const abort = useRef<AbortController | null>(null);
+  const current = useRef<RvfSession | null>(null);
 
   const disconnect = useCallback(() => {
     abort.current?.abort();
+    current.current?.close();
+    current.current = null;
     clearActiveConnection('rvf');
     setSession(null);
     setInfo(undefined);
@@ -53,6 +56,7 @@ export function ViewfinderProvider({ children }: { children: ReactNode }) {
         signal: abort.current.signal,
         onWaitingForAccept: () => setPhase('waiting-accept'),
       });
+      current.current = s;
       setSession(s);
       setInfo(i);
       setPhase('connected');

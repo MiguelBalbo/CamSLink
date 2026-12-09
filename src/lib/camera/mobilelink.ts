@@ -3,7 +3,7 @@
  * M-SEARCH on **1901**, GET <LOCATION> with `SEC_DSC_<MAC>`, then a standard
  * ContentDirectory Browse: ObjectID 0 → containers 1 (Image) and 3 (Video).
  */
-import { discoverAndHandshake, soap, subscribe, type DeviceDescription, type Logger } from './upnp';
+import { discoverAndHandshake, soap, subscribe, unsubscribe, type DeviceDescription, type Logger } from './upnp';
 import { elements, tag, unescapeXml } from './xml';
 
 export type MediaRes = {
@@ -76,6 +76,7 @@ export function parseDidl(resultXml: string) {
 
 export class MobileLinkSession {
   desc!: DeviceDescription;
+  private sid?: string;
 
   constructor(
     public cameraIp: string,
@@ -83,6 +84,13 @@ export class MobileLinkSession {
     private mac: string,
     private log: Logger,
   ) {}
+
+  /** Tells the camera the phone is leaving, so it ends the mode's session. */
+  async close() {
+    const { sid } = this;
+    this.sid = undefined;
+    if (sid && this.desc?.eventSubURL) await unsubscribe(this.cameraIp, this.desc.eventSubURL, sid, this.log);
+  }
 
   async connect(opts: { allowFallback: boolean; signal?: AbortSignal; onWaitingForAccept?: () => void }) {
     this.desc = await discoverAndHandshake({
@@ -98,9 +106,10 @@ export class MobileLinkSession {
       onWaitingForAccept: opts.onWaitingForAccept,
     });
     if (this.desc.eventSubURL) {
-      await subscribe(this.cameraIp, this.localIp, this.desc.eventSubURL, this.log).catch((e) =>
-        this.log(`SUBSCRIBE falhou (${String(e)}); seguindo`),
-      );
+      this.sid = await subscribe(this.cameraIp, this.localIp, this.desc.eventSubURL, this.log).catch((e) => {
+        this.log(`SUBSCRIBE falhou (${String(e)}); seguindo`);
+        return undefined;
+      });
     }
   }
 

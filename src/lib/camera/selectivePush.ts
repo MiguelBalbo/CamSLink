@@ -162,12 +162,18 @@ export class SelectivePushReceiver {
       });
       sock.on('error', (e) => {
         this.log(`   controle: erro ${String(e)}`);
-        done(e instanceof Error ? e : new Error(String(e)));
+        done(
+          new Error(
+            `A câmera não respondeu na porta ${SP_CONTROL_PORT}. Confira se ela está em um modo de compartilhamento (Remote Viewfinder ou MobileLink) e tente de novo.`,
+          ),
+        );
       });
       sock.on('close', () => {
         this.log('   controle: conexão fechada');
         if (this.control === sock) this.control = null;
-        done(new Error('A câmera fechou a conexão sem responder'));
+        // SSC_Init() reads until EOF and then looks for "200 OK", so a close
+        // after the reply is normal; only a close with nothing read is an error.
+        done(new Error('A câmera fechou a conexão sem responder. Abra de novo MobileLink → Arquivos selecionados na câmera e tente outra vez.'));
       });
     });
   }

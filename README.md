@@ -13,14 +13,14 @@ Foi desenvolvido e testado na WB30F. A NX300 e outras câmeras da mesma geraçã
 
 | Início | Visor | Galeria |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/home.png" width="240" alt="Início: escolha do modo e instruções"> | <img src="docs/screenshots/viewfinder.png" width="240" alt="Visor remoto ao vivo"> | <img src="docs/screenshots/gallery.png" width="240" alt="Galeria da câmera"> |
+| <img src="docs/screenshots/home.png" width="240" alt="Início: conectar e modo detectado"> | <img src="docs/screenshots/viewfinder.png" width="240" alt="Visor remoto ao vivo"> | <img src="docs/screenshots/gallery.png" width="240" alt="Galeria da câmera"> |
 | **Seleção na galeria** | **Receber** | **Ajustes** |
 | <img src="docs/screenshots/gallery-select.png" width="240" alt="Seleção e importação de fotos"> | <img src="docs/screenshots/receive.png" width="240" alt="Recebendo fotos da câmera"> | <img src="docs/screenshots/settings.png" width="240" alt="Ajustes"> |
 
 ## Como funciona
 
-1. **Início:** escolha o modo (Visor, Galeria ou Receber) e siga as instruções. Elas dizem qual opção abrir na câmera e a qual rede Wi‑Fi (`AP_SSC_<modelo>_…`) conectar o celular.
-2. **Conectar:** o app procura a câmera e pede o aceite na tela dela.
+1. **Na câmera:** escolha o modo de Wi‑Fi (tabela abaixo) e conecte o celular à rede que ela cria (`AP_SSC_<modelo>_…`).
+2. **Conectar:** no Início, um único botão. O app descobre sozinho em qual modo a câmera está, sem mostrar nada na tela dela: a porta 8100 aberta indica envio selecionado; a 7679 com descrição UPnP que responde 401, o Remote Viewfinder; só a 7676, o MobileLink. Depois conecta nesse modo e pede o aceite na câmera.
 3. **Aba do modo:** quando a conexão abre, a aba do modo aparece sozinha na barra inferior e o app abre nela. Ao desconectar, a aba some e o app volta ao Início.
 
 | Modo | Na câmera | O que faz |

@@ -42,6 +42,7 @@ export function GalleryProvider({ children }: { children: ReactNode }) {
 
   const disconnect = useCallback(() => {
     abort.current?.abort();
+    session.current?.close();
     session.current = null;
     clearActiveConnection('mobilelink');
     setItems([]);

@@ -2,7 +2,7 @@
  * Remote Viewfinder (camera mode 4). Protocol from §8.1 of the analysis.
  * Stream: AVI with H.264 640×480 @ ~15 fps (16:9 picture letterboxed).
  */
-import { discoverAndHandshake, soap, subscribe, type DeviceDescription, type Logger } from './upnp';
+import { discoverAndHandshake, soap, subscribe, unsubscribe, type DeviceDescription, type Logger } from './upnp';
 import { tag, tags, unescapeXml } from './xml';
 
 export type FlashMode = 'off' | 'auto' | (string & {});
@@ -47,6 +47,7 @@ export function parseInfo(xml: string, cameraIp: string): RvfInfo {
 
 export class RvfSession {
   desc!: DeviceDescription;
+  private sid?: string;
   info!: RvfInfo;
 
   constructor(
@@ -55,6 +56,13 @@ export class RvfSession {
     private mac: string,
     private log: Logger,
   ) {}
+
+  /** Tells the camera the phone is leaving, so it ends the mode's session. */
+  async close() {
+    const { sid } = this;
+    this.sid = undefined;
+    if (sid && this.desc?.eventSubURL) await unsubscribe(this.cameraIp, this.desc.eventSubURL, sid, this.log);
+  }
 
   async connect(opts: { allowFallback: boolean; signal?: AbortSignal; onWaitingForAccept?: () => void }) {
     this.desc = await discoverAndHandshake({
@@ -70,9 +78,10 @@ export class RvfSession {
       onWaitingForAccept: opts.onWaitingForAccept,
     });
     if (this.desc.eventSubURL) {
-      await subscribe(this.cameraIp, this.localIp, this.desc.eventSubURL, this.log).catch((e) =>
-        this.log(`SUBSCRIBE falhou (${String(e)}); seguindo`),
-      );
+      this.sid = await subscribe(this.cameraIp, this.localIp, this.desc.eventSubURL, this.log).catch((e) => {
+        this.log(`SUBSCRIBE falhou (${String(e)}); seguindo`);
+        return undefined;
+      });
     }
     this.log('5. GetInfomation');
     this.info = parseInfo(await this.call('GetInfomation'), this.cameraIp);

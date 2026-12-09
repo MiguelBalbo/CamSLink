@@ -251,6 +251,22 @@ export async function subscribe(cameraIp: string, localIp: string, eventSubURL: 
   return r.headers['sid'];
 }
 
+/**
+ * Ends the session on the camera, as the official app's UnsubscribeTask does
+ * (UPNPController.unsubscribe in both LiveShutter and FileSharing).
+ */
+export async function unsubscribe(cameraIp: string, eventSubURL: string, sid: string, log: Logger) {
+  const r = await rawRequest({
+    host: cameraIp,
+    port: 7676,
+    method: 'UNSUBSCRIBE',
+    path: eventSubURL,
+    headerLines: [`HOST: ${cameraIp}:7676`, 'Content-Length: 0', `SID: ${sid}`],
+    timeoutMs: 5000,
+  }).catch((e) => ({ statusLine: `falhou: ${String(e?.message ?? e)}` }));
+  log(`UNSUBSCRIBE ${eventSubURL}: ${r.statusLine || 'sem resposta'}`);
+}
+
 // ---------- SOAP ----------
 
 export function envelope(action: string, args: Record<string, string | number> = {}) {
