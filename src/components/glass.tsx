@@ -17,20 +17,27 @@ export function Glass({
   style,
   interactive,
   tint,
+  scheme = 'dark',
 }: {
   children?: ReactNode;
   style?: StyleProp<ViewStyle>;
   interactive?: boolean;
   tint?: string;
+  /** 'dark' over the camera picture and the dark home; 'auto' over system backgrounds. */
+  scheme?: 'dark' | 'auto';
 }) {
   if (liquid) {
     return (
-      <GlassView style={style} glassEffectStyle="regular" isInteractive={interactive} tintColor={tint} colorScheme="dark">
+      <GlassView style={style} glassEffectStyle="regular" isInteractive={interactive} tintColor={tint} colorScheme={scheme}>
         {children}
       </GlassView>
     );
   }
-  return <View style={[styles.fallback, tint ? { backgroundColor: tint } : null, style]}>{children}</View>;
+  return (
+    <View style={[styles.fallback, scheme === 'auto' && styles.fallbackAuto, tint ? { backgroundColor: tint } : null, style]}>
+      {children}
+    </View>
+  );
 }
 
 export function GlassGroup({ children, style, spacing = 12 }: { children: ReactNode; style?: StyleProp<ViewStyle>; spacing?: number }) {
@@ -95,6 +102,7 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     overflow: 'hidden',
   },
+  fallbackAuto: { backgroundColor: Platform.select({ ios: 'rgba(120,120,128,0.16)', default: 'rgba(128,128,128,0.18)' }) },
   label: { color: '#fff', fontSize: 11, textAlign: 'center', marginTop: 4, fontWeight: '500' },
   pill: {
     flexDirection: 'row',

@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/cam-s-link.icon",
-      "bundleIdentifier": "dev.smartcam.link",
+      "bundleIdentifier": "com.destny.camslink",
       "supportsTablet": true,
       "infoPlist": {
         "NSLocalNetworkUsageDescription": "O Cam S-Link conversa com a câmera Samsung Smart Camera na rede Wi‑Fi dela (descoberta SSDP, controle remoto e transferência de fotos).",
@@ -23,7 +23,7 @@
       "appleTeamId": "HW52BHC26A"
     },
     "android": {
-      "package": "dev.smartcam.link",
+      "package": "com.destny.camslink",
       "adaptiveIcon": {
         "backgroundColor": "#FF5F1F",
         "foregroundImage": "./assets/logo/kit/app/android-icon-foreground.png",

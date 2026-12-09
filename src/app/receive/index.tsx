@@ -1,11 +1,11 @@
 import { Image } from 'expo-image';
 import { Stack } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
-import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Banner } from '@/components/banner';
 import { useColors } from '@/components/theme';
 import { toolbarButton, useMdIcons } from '@/components/toolbar-button';
-import { SP_CONTROL_PORT, SP_DATA_PORT } from '@/lib/camera/selectivePush';
 import { useReceive } from '@/lib/receive';
 import { useApp } from '@/lib/store';
 
@@ -30,32 +30,22 @@ export default function ReceiveScreen() {
         data={rx.files}
         keyExtractor={(f) => f.id}
         ListHeaderComponent={
-          <View style={[styles.card, { backgroundColor: c.card }]}>
-            <SymbolView
-              name={{ ios: listening ? 'antenna.radiowaves.left.and.right' : 'square.and.arrow.down.on.square', android: listening ? 'wifi' : 'download' }}
-              size={38}
-              tintColor={c.accent as string}
-            />
-            <Text style={[styles.title, { color: c.text }]}>{listening ? 'Câmera avisada' : 'Envio selecionado'}</Text>
-            <Text style={[styles.body, { color: c.secondary }]}>
-              {listening
-                ? 'A câmera aceitou o celular. Agora confirme o envio na tela da câmera: ela só começa a mandar as fotos depois disso. Elas chegam aqui e vão para o álbum Smart Camera.'
-                : `Na câmera: MobileLink → arquivos selecionados. O nome da rede Wi‑Fi aparece na tela da câmera (AP_SSC_<modelo>_…): conecte o celular a ela. O celular abre um servidor na porta ${SP_DATA_PORT} e avisa a câmera em :${SP_CONTROL_PORT}/sp/control.`}
-            </Text>
-            {rx.error ? <Text style={[styles.body, { color: c.danger }]}>{rx.error}</Text> : null}
-            {rx.state === 'starting' ? (
-              <>
-                <ActivityIndicator />
-                <Text style={[styles.body, { color: c.secondary }]}>Aguardando a câmera aceitar…</Text>
-              </>
-            ) : listening ? null : (
-              <Pressable onPress={rx.start} style={[styles.button, { backgroundColor: c.accent }]}>
-                <Text style={styles.buttonText}>Começar a receber</Text>
-              </Pressable>
-            )}
-            {!settings.autoSaveReceived ? (
-              <Text style={[styles.small, { color: c.secondary }]}>Salvamento automático desligado nos Ajustes.</Text>
-            ) : null}
+          <View style={{ marginBottom: 6 }}>
+            <Banner
+              scheme="auto"
+              icon={{ ios: 'antenna.radiowaves.left.and.right', android: 'wifi' }}
+              iconColor={c.accent}
+              textColor={c.text}
+              title="Câmera avisada">
+              <Text style={[styles.body, { color: c.secondary }]}>
+                {rx.files.length
+                  ? 'As fotos chegam aqui e vão para o álbum Smart Camera.'
+                  : 'A câmera aceitou o celular. Agora confirme o envio na tela da câmera: ela só começa a mandar as fotos depois disso. Elas chegam aqui e vão para o álbum Smart Camera.'}
+              </Text>
+              {!settings.autoSaveReceived ? (
+                <Text style={[styles.small, { color: c.secondary }]}>Salvamento automático desligado nos Ajustes.</Text>
+              ) : null}
+            </Banner>
           </View>
         }
         renderItem={({ item }) => {
@@ -112,12 +102,8 @@ export default function ReceiveScreen() {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 24, padding: 22, alignItems: 'center', gap: 10, marginBottom: 6 },
-  title: { fontSize: 20, fontWeight: '700' },
   body: { fontSize: 15, lineHeight: 21, textAlign: 'center' },
   small: { fontSize: 12, textAlign: 'center' },
-  button: { marginTop: 4, borderRadius: 22, paddingHorizontal: 28, paddingVertical: 12 },
-  buttonText: { color: '#fff', fontSize: 17, fontWeight: '600' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 16 },
   thumb: { width: 52, height: 52, borderRadius: 10, overflow: 'hidden' },
   bar: { height: 4, borderRadius: 2, overflow: 'hidden' },

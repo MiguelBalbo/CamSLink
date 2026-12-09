@@ -16,8 +16,13 @@ export type Settings = {
   /** VLC buffer: trade delay for smoothness on the lossy soft AP. */
   liveLatency: 'low' | 'balanced' | 'smooth';
   autoSaveReceived: boolean;
-  /** Handshake even without an SSDP reply. Off by default: the camera can hang. */
+  /**
+   * Handshake on the usual /smp_N_ path when neither SSDP nor the HTTP probe
+   * finds the description. On by default since iOS blocks SSDP multicast.
+   */
   allowFallback: boolean;
+  /** Version of the stored settings, for migrations. */
+  schema: number;
 };
 
 const DEFAULTS: Settings = {
@@ -27,8 +32,18 @@ const DEFAULTS: Settings = {
   cropLetterbox: true,
   liveLatency: 'balanced',
   autoSaveReceived: true,
-  allowFallback: false,
+  allowFallback: true,
+  schema: 2,
 };
+
+/** Upgrades settings saved by older builds. */
+function migrate(saved: Partial<Settings>): Settings {
+  const s = { ...DEFAULTS, ...saved };
+  // v2: the SSDP fallback became the default (builds before it saved false).
+  if ((saved.schema ?? 1) < 2) s.allowFallback = true;
+  s.schema = DEFAULTS.schema;
+  return s;
+}
 
 // Also kept on disk (Documents/smartcam-log.txt) so it can be pulled over USB.
 let logFile: File | null = null;
@@ -70,7 +85,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     AsyncStorage.getItem(KEY)
-      .then((v) => v && setSettings({ ...DEFAULTS, ...JSON.parse(v) }))
+      .then((v) => v && setSettings(migrate(JSON.parse(v))))
       .catch(() => {})
       .finally(() => setReady(true));
   }, []);

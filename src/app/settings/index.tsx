@@ -79,7 +79,7 @@ export default function SettingsScreen() {
           />
           <FieldGroup.SectionFooter>
             <Text>
-              Sem resposta ao M-SEARCH, o app já procura a câmera por HTTP sozinho. Isto vai além: se nem assim achar, tenta /smp_2_ (visor) ou /smp_6_ (MobileLink) às cegas. Fora da sequência do app oficial a câmera já travou antes; deixe desligado salvo se a conexão falhar.
+              Sem resposta ao M-SEARCH (o iOS bloqueia o multicast), o app procura a câmera por HTTP. Se nem assim achar, usa /smp_2_ (visor) ou /smp_6_ (MobileLink). Desligue para só conectar com resposta SSDP.
             </Text>
           </FieldGroup.SectionFooter>
         </FieldGroup.Section>

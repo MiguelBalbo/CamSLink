@@ -104,6 +104,7 @@ export function GalleryProvider({ children }: { children: ReactNode }) {
       await load();
     } catch (e) {
       session.current = null;
+      if (abort.current?.signal.aborted) return;
       setError(e instanceof Error ? e.message : String(e));
       setPhase('error');
     }

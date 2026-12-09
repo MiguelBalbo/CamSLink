@@ -189,7 +189,7 @@ export default function GalleryScreen() {
             </Text>
           ) : undefined
         }
-        ListEmptyComponent={connected ? <Empty text="Nenhum arquivo compartilhado pela câmera." /> : <ConnectCard />}
+        ListEmptyComponent={connected ? <Empty text="Nenhum arquivo compartilhado pela câmera." /> : undefined}
         renderItem={({ item }) => {
           const isSel = selected.has(item.id);
           return (
@@ -266,50 +266,8 @@ function Empty({ text }: { text: string }) {
   );
 }
 
-function ConnectCard() {
-  const c = useColors();
-  const g = useGallery();
-  const waiting = g.phase === 'discovering' || g.phase === 'waiting-accept';
-  return (
-    <View style={styles.empty}>
-      <View style={[styles.card, { backgroundColor: c.card }]}>
-        <SymbolView name={{ ios: 'photo.on.rectangle.angled', android: 'photo_library' }} size={40} tintColor={c.accent as string} />
-        <Text style={[styles.cardTitle, { color: c.text }]}>MobileLink</Text>
-        {waiting ? (
-          <>
-            <ActivityIndicator />
-            <Text style={[styles.cardBody, { color: c.secondary }]}>
-              {g.phase === 'discovering' ? 'Procurando a câmera…' : 'Aceite o pedido na tela da câmera.'}
-            </Text>
-            <Pressable onPress={g.disconnect}>
-              <Text style={{ color: c.accent, fontSize: 16, padding: 8 }}>Cancelar</Text>
-            </Pressable>
-          </>
-        ) : (
-          <>
-            <Text style={[styles.cardBody, { color: c.secondary }]}>
-              1. Na câmera: Wi‑Fi → MobileLink → Todos os arquivos.{'\n'}
-              2. O nome da rede Wi‑Fi aparece na tela da câmera (algo como {'AP_SSC_<modelo>_…'}). Conecte o celular a essa rede.{'\n'}
-              3. Volte aqui e toque em Conectar.
-            </Text>
-            {g.error ? <Text style={[styles.cardBody, { color: c.danger }]}>{g.error}</Text> : null}
-            <Pressable onPress={g.connect} style={[styles.button, { backgroundColor: c.accent }]}>
-              <Text style={styles.buttonText}>Conectar</Text>
-            </Pressable>
-          </>
-        )}
-      </View>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20, minHeight: 420 },
-  card: { width: '100%', maxWidth: 420, borderRadius: 24, padding: 24, alignItems: 'center', gap: 10 },
-  cardTitle: { fontSize: 20, fontWeight: '700' },
-  cardBody: { fontSize: 15, lineHeight: 21, textAlign: 'center' },
-  button: { marginTop: 6, borderRadius: 22, paddingHorizontal: 28, paddingVertical: 12 },
-  buttonText: { color: '#fff', fontSize: 17, fontWeight: '600' },
   count: { textAlign: 'center', paddingVertical: 8, fontSize: 13 },
   badge: { position: 'absolute', left: 4, bottom: 4 },
   topEdge: { position: 'absolute', top: 0, left: 0, right: 0 },
