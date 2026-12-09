@@ -5,7 +5,7 @@
  * of each mode as HTTP/1.0 with a special User-Agent, and Selective Push uses
  * headers with a space before the colon ("Data-Server : ip:port"). fetch()
  * cannot reproduce either, so every request to the camera goes through here.
- * See analise_smart_share/ANALISE_SMART_SHARE.md §8.
+ * See docs/ANALISE_SMART_SHARE.md §8.
  */
 import { Buffer } from 'buffer';
 import { Platform } from 'react-native';

@@ -9,18 +9,16 @@ Foi desenvolvido e testado na WB30F. A NX300 e outras câmeras da mesma geraçã
 
 ## Prints
 
-> Coloque as capturas em `docs/screenshots/` com os nomes abaixo, que elas aparecem aqui. Proporção de iPhone, cerca de 1170×2532.
-
-| Início | Visor | Galeria |
+| Início | Modo detectado | Visor |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/home.png" width="240" alt="Início: conectar e modo detectado"> | <img src="docs/screenshots/viewfinder.png" width="240" alt="Visor remoto ao vivo"> | <img src="docs/screenshots/gallery.png" width="240" alt="Galeria da câmera"> |
-| **Seleção na galeria** | **Receber** | **Ajustes** |
-| <img src="docs/screenshots/gallery-select.png" width="240" alt="Seleção e importação de fotos"> | <img src="docs/screenshots/receive.png" width="240" alt="Recebendo fotos da câmera"> | <img src="docs/screenshots/settings.png" width="240" alt="Ajustes"> |
+| <img src="docs/screenshots/home.png" width="240" alt="Início com o botão Conectar"> | <img src="docs/screenshots/detecting.png" width="240" alt="Modo Visor detectado, conectando"> | <img src="docs/screenshots/viewfinder.png" width="240" alt="Visor remoto ao vivo"> |
+| **Galeria** | **Receber** | **Ajustes** |
+| <img src="docs/screenshots/gallery.jpg" width="240" alt="Galeria da câmera"> | <img src="docs/screenshots/receive.png" width="240" alt="Recebendo uma foto enviada pela câmera"> | <img src="docs/screenshots/settings.png" width="240" alt="Ajustes"> |
 
 ## Como funciona
 
 1. **Na câmera:** escolha o modo de Wi‑Fi (tabela abaixo) e conecte o celular à rede que ela cria (`AP_SSC_<modelo>_…`).
-2. **Conectar:** no Início, um único botão. O app descobre sozinho em qual modo a câmera está, sem mostrar nada na tela dela: a porta 8100 aberta indica envio selecionado; a 7679 com descrição UPnP que responde 401, o Remote Viewfinder; só a 7676, o MobileLink. Depois conecta nesse modo e pede o aceite na câmera.
+2. **Conectar:** no Início, um único botão. O app descobre sozinho em qual modo a câmera está, sem mostrar nada na tela dela, olhando as portas abertas: 7676 e 7679 (com a descrição UPnP respondendo 401) é o Remote Viewfinder; só a 7676 é o MobileLink; nenhuma das duas é o envio selecionado. A porta 8100 nunca é sondada, porque uma conexão vazia nela faz a câmera encerrar o envio. Depois conecta nesse modo e pede o aceite na câmera.
 3. **Aba do modo:** quando a conexão abre, a aba do modo aparece sozinha na barra inferior e o app abre nela. Ao desconectar, a aba some e o app volta ao Início.
 
 | Modo | Na câmera | O que faz |
@@ -39,12 +37,12 @@ Foi desenvolvido e testado na WB30F. A NX300 e outras câmeras da mesma geraçã
 
 ## Protocolo (resumo)
 
-A análise completa está em `../analise_smart_share/ANALISE_SMART_SHARE.md`, seção 8.
+A análise completa está em [`docs/ANALISE_SMART_SHARE.md`](docs/ANALISE_SMART_SHARE.md), seção 8.
 
 - **Descoberta:** `M-SEARCH` na porta **1900** (RVF) ou **1901** (MobileLink). O caminho `/smp_N_` vem do `LOCATION`. Se o SSDP não responder, o app procura a descrição por HTTP, testando `/smp_N_` com um User‑Agent comum, que não dispara o pedido de aceite na câmera.
 - **Handshake:** `GET` em HTTP/1.0 com `User-Agent: SEC_RVF_<MAC>` ou `SEC_DSC_<MAC>`. A câmera mostra o pedido de aceite.
-- **Depois:** `SUBSCRIBE` (callback `:8059/evetSub`) e SOAP `ContentDirectory:1#<Ação>`.
-- **Receber:** `HEAD /sp/control` na 8100 com `NTS : alive`, e a câmera faz `POST` dos arquivos na 18100 do celular.
+- **Depois:** `SUBSCRIBE` (callback `:8059/evetSub`) e SOAP `ContentDirectory:1#<Ação>`. Ao desconectar, `UNSUBSCRIBE` com o `SID`, como faz o app oficial.
+- **Receber:** `HEAD /sp/control` na 8100 com `NTS : alive`, e a câmera faz `POST` dos arquivos na 18100 do celular. Ao parar, `NTS : byebye`.
 - **Transporte:** HTTP direto sobre TCP (`react-native-tcp-socket`), porque a câmera exige HTTP/1.0 e cabeçalhos como `Data-Server : …`. O vídeo AVI é desmultiplexado para H.264 e entregue ao VLC por um proxy local.
 
 Código: `src/lib/camera/` (protocolo) e `src/lib/net/` (HTTP, SSDP, servidor, proxy).
