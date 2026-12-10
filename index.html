@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cam S-Link — sua Samsung Smart Camera no celular</title>
+    <meta
+      name="description"
+      content="Visor ao vivo, galeria e recebimento de fotos das câmeras Samsung Smart Camera com Wi‑Fi, direto no iPhone e no Android. Sem conta, sem nuvem."
+    />
+    <meta name="theme-color" content="#FBF9F6" />
+    <meta property="og:title" content="Cam S-Link" />
+    <meta property="og:description" content="Sua Samsung Smart Camera de volta ao celular: visor ao vivo, galeria e envio de fotos." />
+    <meta property="og:image" content="assets/icon-256.png" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- Icons: line style matching the app's SF Symbols / Material icons. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-viewfinder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
+          <path d="M8.5 9.5h1.2l.9-1.3h2.8l.9 1.3h1.2a1 1 0 0 1 1 1v4.3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-4.3a1 1 0 0 1 1-1Z" />
+          <circle cx="12" cy="12.6" r="1.6" />
+        </symbol>
+        <symbol id="i-gallery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="7" y="7" width="13" height="12" rx="2" />
+          <path d="M4 15V6a2 2 0 0 1 2-2h10" />
+          <path d="m7.5 16.5 3.6-3.6a1.2 1.2 0 0 1 1.7 0l4 4" />
+          <circle cx="16" cy="10.5" r="1.3" />
+        </symbol>
+        <symbol id="i-receive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.5v10M8 9.5l4 4 4-4" />
+          <path d="M4.5 13.5v4a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4" />
+        </symbol>
+        <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="1.8" />
+          <path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+          <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 12.5 4.2 4.2L19 7" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.9-.8-3.1-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-1-2.4-3.6ZM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3Z" />
+        </symbol>
+        <symbol id="i-android" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.2 9.2 18.9 6.3a.4.4 0 0 0-.7-.4l-1.7 3a10.4 10.4 0 0 0-9 0l-1.7-3a.4.4 0 0 0-.7.4l1.7 2.9A9.7 9.7 0 0 0 1.8 17h20.4a9.7 9.7 0 0 0-5-7.8ZM7.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm9 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z" />
+        </symbol>
+        <!-- The logo's two signal arcs, used as the page's side decoration. -->
+        <symbol id="arcs" viewBox="0 0 340 680" fill="none" stroke="currentColor" stroke-width="40" stroke-linecap="round">
+          <path d="M60 120a300 300 0 0 1 0 440" />
+          <path d="M160 40a420 420 0 0 1 0 600" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Cam S-Link, início"><img src="assets/wordmark.svg" alt="Cam S-Link" width="96" height="30" /></a>
+        <nav class="nav" aria-label="Principal">
+          <a href="#funcionalidades">Funcionalidades</a>
+          <a href="#prints">Prints</a>
+          <a href="privacidade.html">Privacidade</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="titulo">
+        <svg class="arcs arcs-left" aria-hidden="true"><use href="#arcs" /></svg>
+        <svg class="arcs arcs-right" aria-hidden="true"><use href="#arcs" /></svg>
+        <div class="wrap">
+          <a class="announce" href="#como-funciona">
+            <span class="tag">Novo</span>
+            O app reconhece sozinho o modo da câmera
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+          <h1 id="titulo">Sua Samsung Smart Camera, <em>de volta ao celular.</em></h1>
+          <p class="lead">
+            Visor ao vivo, galeria e recebimento de fotos pelo Wi‑Fi da própria câmera. Feito para iPhone e Android, sem conta e sem
+            nuvem.
+          </p>
+          <div class="cta">
+            <a class="btn btn-dark" href="#baixar" aria-disabled="true">
+              <svg aria-hidden="true"><use href="#i-apple" /></svg> App Store <span class="soon">em breve</span>
+            </a>
+            <a class="btn btn-ghost" href="#baixar" aria-disabled="true">
+              <svg aria-hidden="true"><use href="#i-android" /></svg> Google Play <span class="soon">em breve</span>
+            </a>
+          </div>
+          <p class="fine">Testado na WB30F. NX300 e outras Smart Cameras usam o mesmo protocolo.</p>
+
+          <div class="stage" aria-label="Telas do app">
+            <div class="phone sm"><img src="assets/screens/home.webp" alt="Tela Início com o botão Conectar" width="640" height="1385" /></div>
+            <div class="phone lg">
+              <img src="assets/screens/viewfinder.webp" alt="Visor remoto mostrando a imagem ao vivo da câmera, com botões de flash, timer e zoom" width="640" height="1385" />
+            </div>
+            <div class="phone sm"><img src="assets/screens/gallery.webp" alt="Galeria com as fotos da câmera em grade" width="640" height="1385" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modes -->
+      <section id="funcionalidades" aria-labelledby="t-modos">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Funcionalidades</span>
+            <h2 id="t-modos">O que você usava no app da Samsung</h2>
+            <p class="muted">Três modos de Wi‑Fi da câmera, num só app. Você escolhe na câmera; o Cam S-Link entende e abre a aba certa.</p>
+          </div>
+          <div class="modes">
+            <article class="card">
+              <div class="icon"><svg aria-hidden="true"><use href="#i-viewfinder" /></svg></div>
+              <h3>Visor</h3>
+              <p>Imagem ao vivo e controle da câmera: disparo, zoom, flash, timer e resolução.</p>
+              <p class="where"><span class="badge">Remote Viewfinder</span></p>
+            </article>
+            <article class="card">
+              <div class="icon"><svg aria-hidden="true"><use href="#i-gallery" /></svg></div>
+              <h3>Galeria</h3>
+              <p>Navegue pelo cartão da câmera e importe os originais para o álbum Smart Camera.</p>
+              <p class="where"><span class="badge">MobileLink · Todos os arquivos</span></p>
+            </article>
+            <article class="card">
+              <div class="icon"><svg aria-hidden="true"><use href="#i-receive" /></svg></div>
+              <h3>Receber</h3>
+              <p>Escolha as fotos na câmera e envie: elas chegam no celular e vão direto para o álbum.</p>
+              <p class="where"><span class="badge">MobileLink · Arquivos selecionados</span></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature rows -->
+      <section aria-label="Detalhes">
+        <div class="wrap features">
+          <article class="card feature">
+            <div class="shot">
+              <div class="phone"><img src="assets/screens/detecting.webp" alt="Banner “Modo Visor detectado” enquanto o app conecta" width="640" height="1385" loading="lazy" /></div>
+            </div>
+            <div>
+              <span class="badge badge-orange">Conexão</span>
+              <h2 style="margin-top: 12px">Um botão. O modo certo.</h2>
+              <p class="muted">
+                Toque em Conectar e o app descobre em qual modo a câmera está, sem nenhum aviso na tela dela. Quando a conexão abre, a aba
+                do modo aparece na barra; ao desconectar, ela some.
+              </p>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Detecção do modo pelas portas da câmera</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Funciona sem resposta SSDP, inclusive no iPhone</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Desconectar encerra a sessão na câmera</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card feature">
+            <div class="shot">
+              <div class="phone"><img src="assets/screens/viewfinder.webp" alt="Visor remoto ao vivo" width="640" height="1385" loading="lazy" /></div>
+            </div>
+            <div>
+              <span class="badge badge-orange">Visor</span>
+              <h2 style="margin-top: 12px">A câmera na palma da mão</h2>
+              <p class="muted">Enquadre de longe, ajuste e dispare. A última foto aparece no canto e pode ir para o álbum com um toque.</p>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Vídeo ao vivo em VGA ou QVGA, com corte das faixas pretas</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Zoom, flash, timer de 2 ou 10 s e resolução</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Latência ajustável: menor atraso ou mais fluidez</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card feature">
+            <div class="shot">
+              <div class="phone"><img src="assets/screens/gallery.webp" alt="Galeria em grade com 61 fotos" width="640" height="1385" loading="lazy" /></div>
+            </div>
+            <div>
+              <span class="badge badge-orange">Galeria</span>
+              <h2 style="margin-top: 12px">O cartão inteiro, em grade</h2>
+              <p class="muted">Veja as fotos e vídeos da câmera como no app Fotos, selecione o que quiser e importe os arquivos originais.</p>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Seleção múltipla e importação com progresso</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Arquivos em resolução original, no álbum Smart Camera</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Percebe quando a câmera encerra a sessão</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card feature">
+            <div class="shot">
+              <div class="phone"><img src="assets/screens/receive.webp" alt="Tela Receber com uma foto chegando" width="640" height="1385" loading="lazy" /></div>
+            </div>
+            <div>
+              <span class="badge badge-orange">Receber</span>
+              <h2 style="margin-top: 12px">Mande da câmera, receba no celular</h2>
+              <p class="muted">Escolha as fotos na tela da câmera e envie. O app avisa a câmera, recebe cada arquivo e guarda no álbum.</p>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Progresso de cada arquivo</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Salvamento automático no álbum (pode desligar)</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section id="como-funciona" aria-labelledby="t-como">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Como funciona</span>
+            <h2 id="t-como">Três passos, nenhum cadastro</h2>
+          </div>
+          <div class="steps">
+            <div class="card step">
+              <h3>Escolha o modo na câmera</h3>
+              <p class="muted">No menu Wi‑Fi: Remote Viewfinder, ou MobileLink com todos os arquivos ou só os selecionados.</p>
+            </div>
+            <div class="card step">
+              <h3>Entre no Wi‑Fi dela</h3>
+              <p class="muted">Conecte o celular à rede que aparece na tela da câmera, algo como <code>AP_SSC_&lt;modelo&gt;_…</code>.</p>
+            </div>
+            <div class="card step">
+              <h3>Toque em Conectar</h3>
+              <p class="muted">O app reconhece o modo e pede o aceite na câmera. Pronto: a aba do modo aparece sozinha.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshots -->
+      <section id="prints" aria-labelledby="t-prints">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Prints</span>
+            <h2 id="t-prints">Nativo no iPhone e no Android</h2>
+            <p class="muted">Liquid Glass no iOS 26 e Material 3 no Android, em modo claro e escuro.</p>
+          </div>
+        </div>
+        <div class="strip" tabindex="0" aria-label="Galeria de prints, role para o lado">
+          <figure>
+            <div class="phone"><img src="assets/screens/home.webp" alt="Início com o botão Conectar" width="640" height="1385" loading="lazy" /></div>
+            <figcaption>Início</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="assets/screens/detecting.webp" alt="Modo Visor detectado" width="640" height="1385" loading="lazy" /></div>
+            <figcaption>Modo detectado</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="assets/screens/viewfinder.webp" alt="Visor ao vivo" width="640" height="1385" loading="lazy" /></div>
+            <figcaption>Visor</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="assets/screens/gallery.webp" alt="Galeria da câmera" width="640" height="1385" loading="lazy" /></div>
+            <figcaption>Galeria</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="assets/screens/receive.webp" alt="Recebendo uma foto" width="640" height="1385" loading="lazy" /></div>
+            <figcaption>Receber</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="assets/screens/settings.webp" alt="Ajustes do app" width="640" height="1385" loading="lazy" /></div>
+            <figcaption>Ajustes</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Privacy -->
+      <section aria-labelledby="t-priv">
+        <div class="wrap">
+          <div class="callout">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-lock" /></svg></div>
+            <div>
+              <h2 id="t-priv">Suas fotos não passam por nenhum servidor</h2>
+              <p>
+                O Cam S-Link fala com a câmera pela rede Wi‑Fi que ela mesma cria. Não tem conta nem anúncios. Configurações e o
+                registro de conexão ficam no seu celular; só estatísticas de uso anônimas saem dele, e dá para desligar em Ajustes.
+              </p>
+              <div class="links">
+                <a href="privacidade.html">Política de privacidade</a>
+                <a href="termos.html">Termos de uso</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compatibility + FAQ -->
+      <section aria-labelledby="t-compat">
+        <div class="wrap split">
+          <div class="card">
+            <div class="icon"><svg aria-hidden="true"><use href="#i-signal" /></svg></div>
+            <h3 id="t-compat">Câmeras compatíveis</h3>
+            <p class="muted">
+              Feito e testado na <strong>WB30F</strong>. As Samsung Smart Camera da mesma geração usam a mesma pilha de rede (Remote
+              Viewfinder, MobileLink e envio selecionado), e o app lê o modelo direto da câmera.
+            </p>
+            <div class="models">
+              <span class="badge badge-orange">WB30F · testada</span>
+              <span class="badge">NX300</span>
+              <span class="badge">WB350F</span>
+              <span class="badge">Outras Smart Camera com Wi‑Fi</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Perguntas frequentes</h3>
+            <details>
+              <summary>Precisa de internet?</summary>
+              <p>Não. O celular se conecta ao Wi‑Fi da câmera, que não tem internet, e tudo acontece entre os dois aparelhos.</p>
+            </details>
+            <details>
+              <summary>Por que o iPhone pede acesso à Rede Local?</summary>
+              <p>É a permissão que o iOS exige para conversar com aparelhos na mesma rede Wi‑Fi. Sem ela, o app não encontra a câmera.</p>
+            </details>
+            <details>
+              <summary>A câmera pediu para aceitar a conexão. É normal?</summary>
+              <p>Sim. No Visor e na Galeria a câmera pergunta antes de liberar o acesso, como fazia com o app da Samsung.</p>
+            </details>
+            <details>
+              <summary>É um app da Samsung?</summary>
+              <p>Não. O Cam S-Link é um projeto independente, sem vínculo com a Samsung.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section id="baixar" aria-labelledby="t-baixar">
+        <div class="wrap">
+          <div class="final">
+            <img src="assets/icon-256.png" alt="" width="64" height="64" style="margin: 0 auto 20px; border-radius: 15px" />
+            <h2 id="t-baixar">Tire a câmera da gaveta</h2>
+            <p>O Cam S-Link chega em breve à App Store e ao Google Play.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="#baixar" aria-disabled="true">
+                <svg aria-hidden="true"><use href="#i-apple" /></svg> App Store <span class="soon">em breve</span>
+              </a>
+              <a class="btn btn-ghost" href="#baixar" aria-disabled="true">
+                <svg aria-hidden="true"><use href="#i-android" /></svg> Google Play <span class="soon">em breve</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          <div class="foot-brand"><img src="assets/favicon.png" alt="" />Cam S-Link</div>
+          <p>
+            Samsung e Smart Camera são marcas da Samsung Electronics Co., Ltd. O Cam S-Link é um aplicativo independente e não é
+            afiliado, patrocinado nem endossado pela Samsung.
+          </p>
+        </div>
+        <nav aria-label="Rodapé">
+          <a href="privacidade.html">Privacidade</a>
+          <a href="termos.html">Termos</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
