@@ -741,6 +741,49 @@ details p {
   padding: 0 4px;
 }
 
+/* ---------- Support page ---------- */
+
+.legal details {
+  background: var(--white);
+  border: 1px solid var(--fog);
+  border-radius: var(--radius-card);
+  padding: 14px 18px;
+  margin: 10px 0;
+}
+.legal details p {
+  margin: 10px 0 0;
+}
+.legal code {
+  font-size: 0.9em;
+  background: var(--ash);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+.form-embed {
+  background: var(--white);
+  border: 1px solid var(--fog);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  margin: 20px 0 12px;
+}
+.form-embed iframe {
+  display: block;
+  width: 100%;
+  /* Cross-origin, so it can't size itself: tall enough for every question. */
+  height: 1900px;
+  border: 0;
+}
+@media (max-width: 560px) {
+  .form-embed iframe {
+    height: 2150px;
+  }
+}
+.legal .form-note {
+  font-size: 14px;
+  color: var(--text-3);
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 960px) {
@@ -772,7 +815,7 @@ details p {
   :root {
     --section: 72px;
   }
-  .nav a:not(:last-child) {
+  .nav a:not(:last-child):not([href="suporte.html"]) {
     display: none;
   }
   .stage {
